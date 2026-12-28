@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211329">
+<title>Malayali AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#17101f;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#281832;
+ text-align:center;font-size:23px;font-weight:bold;
+ color:#ff9bc6;
+}
+main{max-width:600px;margin:auto;padding:18px}
+.notice{
+ background:#392541;padding:14px;border-radius:14px;
+ text-align:center;margin-bottom:15px;
+}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ background:#493052;color:white;border:0;
+ border-radius:12px;padding:14px;font-size:15px;
+}
+button.active{background:#bd5790}
+#chat{
+ margin-top:18px;height:45vh;overflow:auto;
+ background:#251a2e;border-radius:14px;padding:12px;
+}
+.msg{padding:12px;margin:9px 0;border-radius:12px;
+ background:#493052;max-width:90%;white-space:pre-wrap}
+.user{margin-left:auto;background:#914c7e}
+form{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:14px;border-radius:12px;
+ border:1px solid #72577d;background:#302438;color:white;
+}
+#send{background:#bd5790}
+small{color:#d5bfdc}
+</style>
+</head>
+<body>
+<header>❤️ Malayali AI</header>
+<main>
+<div class="notice">
+<strong>18+ പ്രായപൂർത്തിയായവർക്കുള്ള സാങ്കൽപ്പിക ചാറ്റ്</strong>
+<br><small>മലയാളത്തിൽ സംസാരിക്കാം!</small>
+</div>
+<h3>നിന്റെ ചാറ്റ് മോഡ് തിരഞ്ഞെടുക്കൂ</h3>
+<div class="modes">
+<button class="active" onclick="setMode('Romantic',this)">❤️ Romantic</button>
+<button onclick="setMode('Flirty',this)">🔥 Flirty</button>
+<button onclick="setMode('Roleplay',this)">🎭 Roleplay</button>
+<button onclick="setMode('Casual',this)">💬 Casual</button>
+</div>
+<div id="chat">
+<div class="msg">നമസ്കാരം! ❤️ ഞാൻ നിന്റെ മലയാളം AI കൂട്ടുകാരിയാണ്. സംസാരിക്കാം!</div>
+</div>
+<form id="form">
+<input id="message" placeholder="മലയാളത്തിൽ എഴുതൂ..." autocomplete="off">
+<button id="send">➤</button>
+</form>
+<p><small id="mode">Mode: Romantic</small></p>
+</main>
+<script>
+let currentMode="Romantic";
+function setMode(mode,button){
+ currentMode=mode;
+ document.querySelectorAll('.modes button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('mode').textContent="Mode: "+mode;
+}
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ const input=document.getElementById('message');
+ const msg=input.value.trim();
+ if(!msg)return;
+ const chat=document.getElementById('chat');
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=msg;
+ chat.appendChild(user);
+ const reply=document.createElement('div');
+ reply.className='msg';
+ reply.textContent="നിന്റെ സന്ദേശം കിട്ടി ❤️ ഞാൻ ഇപ്പോൾ Demo Mode-ലാണ്. യഥാർത്ഥ AI മറുപടികൾക്കായി AI സേവനം ബന്ധിപ്പിക്കണം.";
+ chat.appendChild(reply);
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+});
+</script>
+</body>
+</html>
